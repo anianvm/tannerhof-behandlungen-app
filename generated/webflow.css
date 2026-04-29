@@ -1,0 +1,83 @@
+/**
+GENERATED FILE
+
+webflow.css is generated automatically by webflow and is used to expose variables from your webflow design system in your app.
+
+Any changes to this file will be overwritten the next time your app is loaded in the workbench.
+
+In order to override any of these variables, you can redefine them in a CSS file that is imported globally after the webflow.css on your page.
+
+Font imports and @font-face declarations are in fonts.css, which should be imported before this file.
+
+You can learn more about CSS custom properties here:
+https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties#inheritance_of_custom_properties
+*/
+
+:root {
+  --_apps---typography--heading-font: 'Galliardpro Roman', Georgia, sans-serif;
+  --_apps---typography--body-font: 'Gothamnarrow Book', Impact, sans-serif;
+  --_apps---typography--button-font: 'Galliardpro Roman', Georgia, sans-serif;
+  --_apps---sizes--radius: 0px;
+  --_apps---colors--background: #fcf8f2;
+  --_apps---colors--foreground: #e5ddd1;
+  --_apps---colors--card: #fff;
+  --_apps---colors--card-foreground: #060606;
+  --_apps---colors--popover: #ecebeb;
+  --_apps---colors--popover-foreground: #060606;
+  --_apps---colors--primary: black;
+  --_apps---colors--primary-foreground: #f8f8f8;
+  --_apps---colors--secondary: #fbe9ee;
+  --_apps---colors--secondary-foreground: #0f0d0d;
+  --_apps---colors--muted: #f2f1f2;
+  --_apps---colors--muted-foreground: #777374;
+  --_apps---colors--accent: #dedede;
+  --_apps---colors--accent-foreground: #0d0d0d;
+  --_apps---colors--destructive: #d74843;
+  --_apps---colors--border: black;
+  --_apps---colors--input: black;
+  --_apps---colors--ring: black;
+  --_apps---charts--chart-1: black;
+  --_apps---charts--chart-2: #030303;
+  --_apps---charts--chart-3: black;
+  --_apps---charts--chart-4: black;
+  --_apps---charts--chart-5: #222;
+  --_apps---sidebar--sidebar: #f2f1f2;
+  --_apps---sidebar--sidebar-foreground: #060606;
+  --_apps---sidebar--sidebar-primary: black;
+  --_apps---sidebar--sidebar-primary-foreground: #f8f8f8;
+  --_apps---sidebar--sidebar-accent: #dedede;
+  --_apps---sidebar--sidebar-accent-foreground: #0d0d0d;
+  --_apps---sidebar--sidebar-border: black;
+  --_apps---sidebar--sidebar-ring: black;
+  --_apps---colors--background-dark: #060505;
+  --_apps---colors--foreground-dark: #f8f8f8;
+  --_apps---colors--card-dark: #181818;
+  --_apps---colors--card-foreground-dark: #f8f8f8;
+  --_apps---colors--popover-dark: #181818;
+  --_apps---colors--popover-foreground-dark: #f8f8f8;
+  --_apps---colors--primary-dark: #868686;
+  --_apps---colors--primary-foreground-dark: #060606;
+  --_apps---colors--secondary-dark: #261419;
+  --_apps---colors--secondary-foreground-dark: #fcf7f8;
+  --_apps---colors--muted-dark: #020202;
+  --_apps---colors--muted-foreground-dark: #8c8b8b;
+  --_apps---colors--accent-dark: #2d2d2d;
+  --_apps---colors--accent-foreground-dark: #f8f8f8;
+  --_apps---colors--destructive-dark: #de4e49;
+  --_apps---colors--border-dark: hsla(0, 0.00%, 0.00%, 0.10);
+  --_apps---colors--input-dark: hsla(0, 0.00%, 100.00%, 0.15);
+  --_apps---colors--ring-dark: #989898;
+  --_apps---charts--chart-1-dark: #868686;
+  --_apps---charts--chart-2-dark: #b4b4b4;
+  --_apps---charts--chart-3-dark: #696969;
+  --_apps---charts--chart-4-dark: #a4a4a4;
+  --_apps---charts--chart-5-dark: #5b5b5b;
+  --_apps---sidebar--sidebar-dark: #0b0b0b;
+  --_apps---sidebar--sidebar-foreground-dark: #f8f8f8;
+  --_apps---sidebar--sidebar-primary-dark: #868686;
+  --_apps---sidebar--sidebar-primary-foreground-dark: #060606;
+  --_apps---sidebar--sidebar-accent-dark: #2d2d2d;
+  --_apps---sidebar--sidebar-accent-foreground-dark: #f8f8f8;
+  --_apps---sidebar--sidebar-border-dark: hsla(0, 0.00%, 100.00%, 0.10);
+  --_apps---sidebar--sidebar-ring-dark: #989898;
+}

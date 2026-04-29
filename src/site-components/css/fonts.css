@@ -1,0 +1,44 @@
+/* Fonts */
+
+@import url("https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700&subset=latin");
+
+@font-face {
+  font-family: "Gothamnarrow";
+  src: url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e6da1ad79a40fa9c2_GothamNarrow-Bold.woff2")
+      format("woff2"),
+    url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76d65aac5e5a31280d3_GothamNarrow-Bold.woff")
+      format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gothamnarrow Book";
+  src: url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e151e7371ac2562db_GothamNarrow-Book.woff2")
+      format("woff2"),
+    url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e3a629fd98f8fe1ea_GothamNarrow-Book.woff")
+      format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gothamnarrow";
+  src: url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e094bae21bdc512d9_GothamNarrow-Medium.woff2")
+      format("woff2"),
+    url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76eb1783193de8b7ced_GothamNarrow-Medium.woff")
+      format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Galliardpro Roman";
+  src: url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e8e7e1cdf0321eaf2_GalliardPro-Roman.woff2")
+      format("woff2"),
+    url("https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e9c26a68248ebb277_GalliardPro-Roman.woff")
+      format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

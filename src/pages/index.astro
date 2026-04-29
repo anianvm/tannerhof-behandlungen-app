@@ -1,0 +1,8 @@
+---
+import MainLayout from '../layouts/main.astro';
+import { TreatmentBookingApp } from '../components/TreatmentBookingApp';
+---
+
+<MainLayout>
+  <TreatmentBookingApp client:only="react" />
+</MainLayout>

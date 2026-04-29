@@ -1,0 +1,43 @@
+/**
+GENERATED FILE
+
+fonts.css is generated automatically by Webflow and contains all font imports and declarations.
+Any changes to this file will be overwritten the next time your app is loaded in the workbench.
+
+This file should be imported before webflow.css to ensure proper font loading.
+*/
+
+@import url('https://fonts.googleapis.com/css?family=Bitter:400,700,400italic|Changa+One:400,400italic|Droid+Sans:400,700|Droid+Serif:400,700,400italic,700italic|Exo:100,200,300,400,500,600,700,800,900,100italic,200italic,300italic,400italic,500italic,600italic,700italic,800italic,900italic|Great+Vibes:400|Inconsolata:400,700|Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic|Merriweather:300,400,700,900,300italic,400italic,700italic,900italic|Montserrat:100,200,300,400,500,600,700,800,900,100italic,200italic,300italic,400italic,500italic,600italic,700italic,800italic,900italic|Open+Sans:300,400,600,700,800,300italic,400italic,600italic,700italic,800italic|Oswald:200,300,400,500,600,700|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic|Ubuntu:300,400,500,700,300italic,400italic,500italic,700italic|Varela:400|Varela+Round:400|Vollkorn:400,700,400italic,700italic|Inter:300,400,500,600,700&display=swap');
+
+
+@font-face {
+  font-family: 'Galliardpro Roman';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e8e7e1cdf0321eaf2_GalliardPro-Roman.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e9c26a68248ebb277_GalliardPro-Roman.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Gothamnarrow';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e6da1ad79a40fa9c2_GothamNarrow-Bold.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e094bae21bdc512d9_GothamNarrow-Medium.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76d65aac5e5a31280d3_GothamNarrow-Bold.woff') format('woff'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76eb1783193de8b7ced_GothamNarrow-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Gothamnarrow';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e6da1ad79a40fa9c2_GothamNarrow-Bold.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e094bae21bdc512d9_GothamNarrow-Medium.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76d65aac5e5a31280d3_GothamNarrow-Bold.woff') format('woff'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76eb1783193de8b7ced_GothamNarrow-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Gothamnarrow Book';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e151e7371ac2562db_GothamNarrow-Book.woff2') format('woff2'), url('https://cdn.prod.website-files.com/69e5f640dc40b6b86969725c/69e5f76e3a629fd98f8fe1ea_GothamNarrow-Book.woff') format('woff');
+}
