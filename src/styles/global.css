@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../generated/webflow.css";
+@import "../site-components/css/variables.css";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
