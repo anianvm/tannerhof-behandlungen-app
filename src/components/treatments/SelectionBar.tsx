@@ -17,20 +17,20 @@ export function SelectionBar({ selection, onProceed }: Props) {
   const itemLabel = totalItems === 1 ? 'Behandlung' : 'Behandlungen';
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-black p-4 shadow-lg z-50">
+    <div className="fixed bottom-0 left-0 right-0 bg-card border-t-2 border-input p-4 shadow-lg z-50">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 flex-wrap md:flex-nowrap">
-        <div className="flex flex-col md:flex-row gap-2 md:gap-6 font-body text-sm md:text-base">
+        <div className="flex flex-col md:flex-row gap-2 md:gap-6 font-body text-body-small md:text-body">
           <span className="font-medium">
             {totalItems} {itemLabel} ausgewählt
           </span>
           <span>{formatPrice(totalPrice)}</span>
           {totalDuration > 0 && <span>{formatTotalDuration(totalDuration)}</span>}
         </div>
-        
+
         <button
           onClick={onProceed}
           disabled={totalItems === 0}
-          className="px-6 py-3 bg-black text-[#fcf8f2] font-button hover:opacity-90 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed whitespace-nowrap"
+          className="px-6 py-3 bg-primary text-primary-foreground font-button text-button tracking-button hover:opacity-90 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed whitespace-nowrap"
         >
           Weiter zur Anfrage
         </button>

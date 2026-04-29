@@ -134,26 +134,26 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
 
   return (
     <div className="min-h-screen max-w-3xl mx-auto px-4 py-8 md:py-12">
-      <h1 className="font-heading text-3xl md:text-4xl mb-8">Anfrage absenden</h1>
+      <h1 className="font-heading text-h1 tracking-tight mb-8">Anfrage absenden</h1>
 
       {/* Treatment Summary */}
-      <div className="bg-white border border-black mb-8">
+      <div className="bg-card border border-input mb-8">
         <button
           onClick={() => setSummaryExpanded(!summaryExpanded)}
-          className="w-full p-4 md:p-6 flex justify-between items-center font-button hover:bg-black/5 transition-colors"
+          className="w-full p-4 md:p-6 flex justify-between items-center font-button hover:bg-muted transition-colors"
         >
-          <span className="text-lg">
+          <span className="text-body-large">
             {totalItems} {totalItems === 1 ? 'Behandlung' : 'Behandlungen'} – {formatPrice(totalPrice)}
           </span>
-          <span className="text-2xl">{summaryExpanded ? '−' : '+'}</span>
+          <span className="text-h3">{summaryExpanded ? '−' : '+'}</span>
         </button>
-        
+
         {summaryExpanded && (
-          <div className="border-t border-black p-4 md:p-6 space-y-3">
+          <div className="border-t border-input p-4 md:p-6 space-y-3">
             {selection.map(item => {
               const lineTotal = item.preis * item.quantity;
               return (
-                <div key={item.id} className="flex justify-between font-body text-sm">
+                <div key={item.id} className="flex justify-between font-body text-body-small">
                   <span>
                     {item.quantity}× {item.name}
                   </span>
@@ -161,12 +161,12 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
                 </div>
               );
             })}
-            <div className="border-t border-gray-300 pt-3 flex justify-between font-medium">
+            <div className="border-t border-border pt-3 flex justify-between font-medium">
               <span>Gesamt</span>
               <div className="text-right">
                 <div>{formatPrice(totalPrice)}</div>
                 {totalDuration > 0 && (
-                  <div className="text-sm font-normal text-gray-600">
+                  <div className="text-body-small font-normal text-muted-foreground">
                     {formatTotalDuration(totalDuration)}
                   </div>
                 )}
@@ -181,59 +181,61 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
         {/* Dates */}
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className="block font-body text-sm mb-2">
-              Anreise Datum <span className="text-red-600">*</span>
+            <label className="block font-body text-body-small mb-2">
+              Anreise Datum <span className="text-destructive">*</span>
             </label>
             <input
               type="date"
               value={formData.anreiseDatum}
               onChange={(e) => updateField('anreiseDatum', e.target.value)}
               min={minAnreise}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              aria-invalid={errors.anreiseDatum ? 'true' : undefined}
+              className="form_input"
             />
             {errors.anreiseDatum && (
-              <p className="text-red-600 text-sm mt-1">{errors.anreiseDatum}</p>
+              <p className="text-destructive text-body-small mt-1">{errors.anreiseDatum}</p>
             )}
           </div>
-          
+
           <div>
-            <label className="block font-body text-sm mb-2">
-              Abreise Datum <span className="text-red-600">*</span>
+            <label className="block font-body text-body-small mb-2">
+              Abreise Datum <span className="text-destructive">*</span>
             </label>
             <input
               type="date"
               value={formData.abreiseDatum}
               onChange={(e) => updateField('abreiseDatum', e.target.value)}
               min={minAbreise}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              aria-invalid={errors.abreiseDatum ? 'true' : undefined}
+              className="form_input"
             />
             {errors.abreiseDatum && (
-              <p className="text-red-600 text-sm mt-1">{errors.abreiseDatum}</p>
+              <p className="text-destructive text-body-small mt-1">{errors.abreiseDatum}</p>
             )}
           </div>
         </div>
 
         {/* Terminwunsch */}
         <div>
-          <label className="block font-body text-sm mb-2">
+          <label className="block font-body text-body-small mb-2">
             Haben Sie Wunschtermine oder Präferenzen für die Behandlungen?
           </label>
           <textarea
             value={formData.terminwunsch}
             onChange={(e) => updateField('terminwunsch', e.target.value)}
             rows={3}
-            className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black resize-none"
+            className="form_input is-text-area"
             placeholder="z.B. vormittags bevorzugt, nicht am Abreisetag..."
           />
         </div>
 
         {/* Anrede */}
         <div>
-          <label className="block font-body text-sm mb-2">Anrede</label>
+          <label className="block font-body text-body-small mb-2">Anrede</label>
           <select
             value={formData.anrede}
             onChange={(e) => updateField('anrede', e.target.value)}
-            className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black bg-white"
+            className="form_input is-select-input"
           >
             <option value="">Bitte wählen</option>
             <option value="Frau">Frau</option>
@@ -245,32 +247,34 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
         {/* Name */}
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className="block font-body text-sm mb-2">
-              Vorname <span className="text-red-600">*</span>
+            <label className="block font-body text-body-small mb-2">
+              Vorname <span className="text-destructive">*</span>
             </label>
             <input
               type="text"
               value={formData.vorname}
               onChange={(e) => updateField('vorname', e.target.value)}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              aria-invalid={errors.vorname ? 'true' : undefined}
+              className="form_input"
             />
             {errors.vorname && (
-              <p className="text-red-600 text-sm mt-1">{errors.vorname}</p>
+              <p className="text-destructive text-body-small mt-1">{errors.vorname}</p>
             )}
           </div>
-          
+
           <div>
-            <label className="block font-body text-sm mb-2">
-              Nachname <span className="text-red-600">*</span>
+            <label className="block font-body text-body-small mb-2">
+              Nachname <span className="text-destructive">*</span>
             </label>
             <input
               type="text"
               value={formData.nachname}
               onChange={(e) => updateField('nachname', e.target.value)}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              aria-invalid={errors.nachname ? 'true' : undefined}
+              className="form_input"
             />
             {errors.nachname && (
-              <p className="text-red-600 text-sm mt-1">{errors.nachname}</p>
+              <p className="text-destructive text-body-small mt-1">{errors.nachname}</p>
             )}
           </div>
         </div>
@@ -278,47 +282,49 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
         {/* Contact */}
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <label className="block font-body text-sm mb-2">
-              E-Mail <span className="text-red-600">*</span>
+            <label className="block font-body text-body-small mb-2">
+              E-Mail <span className="text-destructive">*</span>
             </label>
             <input
               type="email"
               value={formData.email}
               onChange={(e) => updateField('email', e.target.value)}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              aria-invalid={errors.email ? 'true' : undefined}
+              className="form_input"
             />
             {errors.email && (
-              <p className="text-red-600 text-sm mt-1">{errors.email}</p>
+              <p className="text-destructive text-body-small mt-1">{errors.email}</p>
             )}
           </div>
-          
+
           <div>
-            <label className="block font-body text-sm mb-2">Telefon / Mobil</label>
+            <label className="block font-body text-body-small mb-2">Telefon / Mobil</label>
             <input
               type="tel"
               value={formData.telefon}
               onChange={(e) => updateField('telefon', e.target.value)}
-              className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+              className="form_input"
             />
           </div>
         </div>
 
         {/* Zimmerreservierung */}
         <div>
-          <label className="block font-body text-sm mb-2">
-            Name auf Zimmerreservierung <span className="text-red-600">*</span>
+          <label className="block font-body text-body-small mb-2">
+            Name auf Zimmerreservierung <span className="text-destructive">*</span>
           </label>
           <input
             type="text"
             value={formData.zimmerreservierung}
             onChange={(e) => updateField('zimmerreservierung', e.target.value)}
-            className="w-full px-4 py-3 border border-black font-body focus:outline-none focus:ring-2 focus:ring-black"
+            aria-invalid={errors.zimmerreservierung ? 'true' : undefined}
+            className="form_input"
           />
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-body-small text-muted-foreground mt-1">
             Auf welchen Namen wurde Ihre Zimmerreservierung gebucht?
           </p>
           {errors.zimmerreservierung && (
-            <p className="text-red-600 text-sm mt-1">{errors.zimmerreservierung}</p>
+            <p className="text-destructive text-body-small mt-1">{errors.zimmerreservierung}</p>
           )}
         </div>
 
@@ -329,16 +335,16 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
               type="checkbox"
               checked={formData.gdprConsent}
               onChange={(e) => updateField('gdprConsent', e.target.checked)}
-              className="mt-1 w-5 h-5 border-2 border-black focus:ring-2 focus:ring-black"
+              className="mt-1 w-5 h-5 border-2 border-input focus:ring-2 focus:ring-ring"
             />
-            <span className="font-body text-sm leading-relaxed">
-              Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine 
-              Angaben und Daten zur Beantwortung meiner Anfrage elektronisch erhoben und gespeichert 
-              werden. <span className="text-red-600">*</span>
+            <span className="font-body text-body-small leading-relaxed">
+              Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine
+              Angaben und Daten zur Beantwortung meiner Anfrage elektronisch erhoben und gespeichert
+              werden. <span className="text-destructive">*</span>
             </span>
           </label>
           {errors.gdprConsent && (
-            <p className="text-red-600 text-sm mt-1">{errors.gdprConsent}</p>
+            <p className="text-destructive text-body-small mt-1">{errors.gdprConsent}</p>
           )}
         </div>
 
@@ -348,14 +354,14 @@ export function BookingRequestForm({ selection, onBack, onSuccess }: Props) {
             type="button"
             onClick={onBack}
             disabled={isSubmitting}
-            className="px-6 py-3 bg-transparent border border-black text-black font-button hover:bg-black/5 transition-colors disabled:opacity-50"
+            className="px-6 py-3 bg-transparent border border-input text-foreground font-button text-button tracking-button hover:bg-muted transition-colors disabled:opacity-50"
           >
             Zurück
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-6 py-3 bg-black text-[#fcf8f2] font-button hover:opacity-90 transition-opacity disabled:opacity-50 flex-1 sm:flex-none"
+            className="px-6 py-3 bg-primary text-primary-foreground font-button text-button tracking-button hover:opacity-90 transition-opacity disabled:opacity-50 flex-1 sm:flex-none"
           >
             {isSubmitting ? 'Wird gesendet...' : 'Anfrage absenden'}
           </button>

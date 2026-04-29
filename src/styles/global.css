@@ -45,6 +45,31 @@
   --body-font: var(--body-font);
   --heading-font: var(--heading-font);
   --button-font: var(--button-font);
+
+  /* Webflow typography sizes */
+  --text-h1: var(--_typography---font-styles--size-h1);
+  --text-h2: var(--_typography---font-styles--size-h2);
+  --text-h3: var(--_typography---font-styles--size-h3);
+  --text-h4: var(--_typography---font-styles--size-h4);
+  --text-h5: var(--_typography---font-styles--size-h5);
+  --text-h6: var(--_typography---font-styles--size-h6);
+  --text-body: var(--_typography---font-styles--size-body);
+  --text-body-large: var(--_typography---font-styles--size-body-large);
+  --text-body-small: var(--_typography---font-styles--size-body-small);
+  --text-body-tiny: var(--_typography---font-styles--size-body-tiny);
+  --text-button: var(--_typography---font-styles--size-button);
+
+  /* Webflow letter spacing */
+  --tracking-tight: var(--_typography---font-styles--tracking-tight);
+  --tracking-body: var(--_typography---font-styles--tracking-body);
+  --tracking-button: var(--_typography---font-styles--tracking-button);
+
+  /* Sparten accent colors */
+  --color-sparte-essen: var(--color-scheme-1--color-sparte-essen);
+  --color-sparte-gesundheit: var(--color-scheme-1--color-sparte-gesundheit);
+  --color-sparte-fasten: var(--color-scheme-1--color-sparte-fasten);
+  --color-sparte-kultur: var(--color-scheme-1--color-sparte-kultur);
+  --color-sparte-pool: var(--color-scheme-1--color-sparte-pool);
 }
 
 :root {
@@ -53,7 +78,7 @@
   --button-font: var(--_apps---typography--button-font);
   --radius: var(--_apps---sizes--radius);
   --background: var(--_apps---colors--background);
-  --foreground: var(--_apps---colors--foreground);
+  --foreground: var(--color-scheme-1--text);
   --card: var(--_apps---colors--card);
   --card-foreground: var(--_apps---colors--card-foreground);
   --popover: var(--_apps---colors--popover);
@@ -201,4 +226,46 @@
 :is(a, button).hover\:bg-primary\/90:hover {
   background-color: var(--primary) !important;
   opacity: 0.9;
+}
+
+/* Webflow form_input — ported from src/site-components/css/classes.css (unscoped) */
+.form_input {
+  width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  margin-bottom: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--_primitives---colors--neutral-darkest);
+  border-radius: 0;
+  background-color: var(--_primitives---colors--white);
+  color: var(--_primitives---colors--neutral-darkest);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.form_input:focus {
+  border-color: var(--_primitives---colors--neutral-darkest);
+  outline: none;
+}
+.form_input::placeholder {
+  color: var(--_primitives---opacity--neutral-darkest-60);
+}
+.form_input.is-text-area {
+  overflow: auto;
+  height: auto;
+  min-height: 11.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  resize: vertical;
+}
+.form_input.is-select-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='black' stroke-width='1.5'><path d='M1 1l5 5 5-5'/></svg>");
+  background-position: right 0.75rem center;
+  background-size: 0.75rem;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+.form_input[aria-invalid="true"] {
+  border-color: var(--destructive);
 }

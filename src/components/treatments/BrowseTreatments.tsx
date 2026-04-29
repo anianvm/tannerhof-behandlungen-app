@@ -77,10 +77,10 @@ export function BrowseTreatments({ treatments, selection, onUpdateSelection, onP
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-12 pb-32">
         {/* Intro */}
         <div className="mb-8 md:mb-12">
-          <h1 className="font-heading text-3xl md:text-4xl mb-4">Behandlungsanfrage</h1>
-          <p className="font-body text-base md:text-lg leading-relaxed max-w-3xl">
-            Stellen Sie Ihre persönliche Behandlungsauswahl zusammen und senden Sie uns eine 
-            unverbindliche Anfrage. Unser Spa-Team wird Ihre Wünsche prüfen und Ihnen zeitnah 
+          <h1 className="font-heading text-h1 tracking-tight mb-4">Behandlungsanfrage</h1>
+          <p className="font-body text-body-large leading-relaxed max-w-3xl">
+            Stellen Sie Ihre persönliche Behandlungsauswahl zusammen und senden Sie uns eine
+            unverbindliche Anfrage. Unser Spa-Team wird Ihre Wünsche prüfen und Ihnen zeitnah
             konkrete Termine bestätigen.
           </p>
         </div>
@@ -90,10 +90,10 @@ export function BrowseTreatments({ treatments, selection, onUpdateSelection, onP
           <div className="flex gap-2 flex-wrap md:flex-wrap min-w-max md:min-w-0">
             <button
               onClick={() => setSelectedCategory('Alle')}
-              className={`px-4 py-2 font-button text-sm transition-all whitespace-nowrap ${
+              className={`px-4 py-2 font-button text-button tracking-button transition-all whitespace-nowrap ${
                 selectedCategory === 'Alle'
-                  ? 'bg-black text-[#fcf8f2]'
-                  : 'bg-transparent text-black border border-black hover:bg-black/5'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-transparent text-foreground border border-input hover:bg-muted'
               }`}
             >
               Alle
@@ -102,10 +102,10 @@ export function BrowseTreatments({ treatments, selection, onUpdateSelection, onP
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 font-button text-sm transition-all whitespace-nowrap ${
+                className={`px-4 py-2 font-button text-button tracking-button transition-all whitespace-nowrap ${
                   selectedCategory === category
-                    ? 'bg-black text-[#fcf8f2]'
-                    : 'bg-transparent text-black border border-black hover:bg-black/5'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-transparent text-foreground border border-input hover:bg-muted'
                 }`}
               >
                 {category}
@@ -117,13 +117,13 @@ export function BrowseTreatments({ treatments, selection, onUpdateSelection, onP
         {/* Treatment Groups */}
         {sortedCategories.length === 0 ? (
           <div className="text-center py-12">
-            <p className="font-body text-lg">Keine Behandlungen gefunden.</p>
+            <p className="font-body text-body-large">Keine Behandlungen gefunden.</p>
           </div>
         ) : (
           <div className="space-y-12">
             {sortedCategories.map(category => (
               <div key={category}>
-                <h2 className="font-heading text-2xl mb-6">{category}</h2>
+                <h2 className="font-heading text-h2 tracking-tight mb-6">{category}</h2>
                 <div className="space-y-4">
                   {groupedTreatments[category].map(treatment => (
                     <TreatmentCard

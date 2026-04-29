@@ -18,19 +18,19 @@ export function ConfirmationScreen() {
           </svg>
         </div>
         
-        <h1 className="font-heading text-3xl md:text-4xl mb-4">
+        <h1 className="font-heading text-h1 tracking-tight mb-4">
           Vielen Dank für Ihre Anfrage!
         </h1>
-        
-        <div className="font-body text-base md:text-lg leading-relaxed space-y-4">
+
+        <div className="font-body text-body-large leading-relaxed space-y-4">
           <p>
             Ihre Behandlungsanfrage wurde erfolgreich an unser Spa-Team übermittelt.
           </p>
           <p>
-            Wir werden Ihre Wünsche prüfen und uns in Kürze mit einer Terminbestätigung bei 
+            Wir werden Ihre Wünsche prüfen und uns in Kürze mit einer Terminbestätigung bei
             Ihnen melden.
           </p>
-          <p className="text-sm text-gray-600">
+          <p className="text-body-small text-muted-foreground">
             Sie erhalten außerdem eine Bestätigungsmail an die von Ihnen angegebene E-Mail-Adresse.
           </p>
         </div>
@@ -38,7 +38,7 @@ export function ConfirmationScreen() {
         <div className="mt-8">
           <a
             href="/"
-            className="inline-block px-6 py-3 bg-black text-[#fcf8f2] font-button hover:opacity-90 transition-opacity"
+            className="inline-block px-6 py-3 bg-primary text-primary-foreground font-button text-button tracking-button hover:opacity-90 transition-opacity"
           >
             Zurück zur Startseite
           </a>

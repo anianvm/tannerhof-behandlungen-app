@@ -22,13 +22,16 @@ export function TreatmentBookingApp() {
         const response = await fetch('/api/cms/treatments');
         if (!response.ok) throw new Error('Failed to load treatments');
         const data: { items: Treatment[] } = await response.json();
-        setTreatments(data.items || []);
-        
+        const bookable = (data.items || []).filter(
+          t => !t.fieldData['nicht-buchbar'] && t.fieldData.kategorie !== 'Sonstiges (Nicht Gelistet)'
+        );
+        setTreatments(bookable);
+
         // Load selection from localStorage
         const savedSelection = getSelection();
-        // Filter out treatments that no longer exist
+        // Filter out treatments that no longer exist or are no longer bookable
         const validSelection = savedSelection.filter(item =>
-          data.items.some((t: Treatment) => t.id === item.id)
+          bookable.some(t => t.id === item.id)
         );
         setSelection(validSelection);
         if (validSelection.length !== savedSelection.length) {
@@ -61,9 +64,9 @@ export function TreatmentBookingApp() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#fcf8f2] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <div className="text-lg font-body">Lädt...</div>
+          <div className="text-body-large font-body">Lädt...</div>
         </div>
       </div>
     );
@@ -71,12 +74,12 @@ export function TreatmentBookingApp() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#fcf8f2] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="text-center max-w-md">
-          <div className="text-lg font-body mb-4">{error}</div>
+          <div className="text-body-large font-body mb-4">{error}</div>
           <button
             onClick={() => window.location.reload()}
-            className="px-6 py-3 bg-black text-[#fcf8f2] font-button hover:opacity-90 transition-opacity"
+            className="px-6 py-3 bg-primary text-primary-foreground font-button tracking-button hover:opacity-90 transition-opacity"
           >
             Neu laden
           </button>
@@ -86,7 +89,7 @@ export function TreatmentBookingApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fcf8f2]">
+    <div className="min-h-screen bg-background">
       {currentScreen === 'browse' && (
         <BrowseTreatments
           treatments={treatments}
